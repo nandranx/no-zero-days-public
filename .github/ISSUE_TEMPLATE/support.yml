@@ -1,0 +1,39 @@
+name: Support request
+description: Ask for help with No Zero Days
+title: "Support: "
+labels: [support]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include private project names, note contents, Apple ID details, passwords, or other personal information.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - iPhone
+        - iPad
+        - Mac
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating-system version
+      placeholder: iOS 18.6 or macOS 15.6
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: No Zero Days version
+      placeholder: 1.0 (3)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the issue without including private project or note content.
+    validations:
+      required: true

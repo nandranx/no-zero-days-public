@@ -1,0 +1,206 @@
+:root {
+  color-scheme: light dark;
+  --background: #fcfcfb;
+  --surface: #f2f2f3;
+  --text: #202124;
+  --secondary: #62656b;
+  --line: #dedfe1;
+  --orange: #fbead3;
+  --mint: #dff5e6;
+  --green: #2f9e58;
+  --max: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-underline-offset: 0.2em; }
+
+.site-header,
+footer {
+  width: min(calc(100% - 40px), var(--max));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header {
+  min-height: 78px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.brand img { border-radius: 8px; }
+
+nav { display: flex; gap: 24px; }
+nav a { color: var(--secondary); text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: var(--text); }
+
+main {
+  width: min(calc(100% - 40px), var(--max));
+  margin: 0 auto;
+}
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 72px;
+  padding: 72px 0;
+}
+
+.hero h1,
+.document h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+.lede {
+  max-width: 720px;
+  margin: 28px 0 0;
+  color: var(--secondary);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.hero-icon {
+  width: 100%;
+  height: auto;
+  border-radius: 23%;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 34px;
+}
+
+.pill-row span {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--secondary);
+  font-size: 0.88rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px 0 72px;
+}
+
+.feature-grid article,
+.quiet-card,
+.support-box {
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.feature-grid article { padding: 28px; }
+.feature-grid article:nth-child(2) { background: var(--orange); }
+.feature-grid article:nth-child(3) { background: var(--mint); }
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.feature-grid p,
+.quiet-card p { margin: 0; color: var(--secondary); }
+
+.quiet-card {
+  margin-bottom: 88px;
+  padding: clamp(32px, 7vw, 72px);
+}
+
+.quiet-card h2 {
+  max-width: 760px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.035em;
+}
+
+.quiet-card > p:last-child { max-width: 720px; margin-top: 18px; font-size: 1.1rem; }
+
+.document {
+  max-width: 760px;
+  padding: 80px 0 100px;
+}
+
+.document h1 { margin-bottom: 34px; }
+.document h2 { margin-top: 44px; }
+.document p, .document li { color: var(--secondary); }
+.document li + li { margin-top: 8px; }
+
+.support-box { margin-top: 52px; padding: 30px; }
+.support-box h2 { margin-top: 0; }
+
+.button {
+  display: inline-block;
+  padding: 10px 15px;
+  border-radius: 10px;
+  color: white;
+  background: var(--green);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.fine-print { font-size: 0.86rem; }
+
+footer {
+  min-height: 90px;
+  border-top: 1px solid var(--line);
+  color: var(--secondary);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 760px) {
+  .hero { min-height: auto; grid-template-columns: 1fr; gap: 38px; padding: 64px 0; }
+  .hero-icon { width: min(72vw, 340px); grid-row: 1; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .site-header { min-height: 68px; }
+  nav { gap: 16px; }
+  footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171718;
+    --surface: #242426;
+    --text: #f4f4f2;
+    --secondary: #b5b6ba;
+    --line: #353538;
+    --orange: #392d20;
+    --mint: #1f3928;
+    --green: #58c47a;
+  }
+}
