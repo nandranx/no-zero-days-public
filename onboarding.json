@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": "purpose",
+      "title": "Make every day count",
+      "body": "No Zero Days gives each project one small mark per day. The matrix makes progress — and the gaps — clear at a glance.",
+      "graphic": {
+        "kind": "sfSymbol",
+        "value": "square.grid.3x3.fill"
+      }
+    },
+    {
+      "id": "mark",
+      "title": "A mark is enough",
+      "body": "Tap a day to record work. Finish a project when it is complete, or add a short note only when context matters.",
+      "graphic": {
+        "kind": "sfSymbol",
+        "value": "checkmark.square.fill"
+      }
+    }
+  ],
+  "setupTitle": "Create your starting view",
+  "setupBody": "Name two projects, then mark the days when you took action.",
+  "setupFootnote": "You can rename projects and adjust these marks at any time."
+}
