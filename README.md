@@ -6,4 +6,4 @@ The active app copy catalog lives in `copy/en.json`. Both apps merge this remote
 
 `onboardingGraphics` can use an SF Symbol by setting `kind` to `sfSymbol`, or a hosted image by setting it to `remoteImage` and placing the HTTPS image URL in `value`. `onboarding.json` remains only for compatibility with earlier builds.
 
-To move the catalog to AWS, upload `copy/en.json` as public HTTPS content with `Content-Type: application/json`, allow `GET` requests, and change `NoZeroDaysCopyURL` in both app Info.plists. Preserve the JSON shape and increment `version` when publishing updates.
+The site and public catalog are published through the private S3 origin at `https://nozerodays.nandran.com`. Preserve the `copy/en.json` shape and increment `version` when publishing updates.
