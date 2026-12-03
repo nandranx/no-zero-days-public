@@ -48,12 +48,13 @@
 .hero-actions {
   display: flex;
   justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
   gap: .75rem;
 }
 .trail-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
   background: #ffe4cf;
   color: #382941;
   border-radius: 999px;
@@ -62,6 +63,17 @@
   font-weight: 700;
 }
 .trail-link:hover { background: #fff3e8; }
+.trail-link-secondary {
+  border: 1px solid #fff8f085;
+  color: #fff8f0;
+  background: #252537ad;
+}
+.trail-link-secondary:hover { background: #252537; }
+.trail-link:focus-visible { outline: 2px solid #fff8f0; outline-offset: 3px; }
+@media (max-width: 400px) {
+  .hero-actions { gap: .5rem; }
+  .hero-actions .trail-link { font-size: .84rem; padding-inline: .7rem; }
+}
 .grid-preview {
   padding: clamp(3rem, 7vw, 7rem) 0 3.5rem;
   display: grid;
