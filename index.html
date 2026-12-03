@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="No Zero Days is a private project-progress matrix for iPhone, iPad, and Mac.">
-  <meta name="theme-color" content="#FCFCFB">
+  <meta name="theme-color" content="#20202c">
   <link rel="canonical" href="https://nozerodays.nandran.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="No Zero Days">
@@ -18,54 +18,53 @@
   <title>No Zero Days</title>
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/trail.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="No Zero Days home">
-      <img src="assets/icon.png" alt="" width="36" height="36">
-      <span>No Zero Days</span>
-    </a>
-    <nav aria-label="Primary navigation">
-      <a href="support/">Support</a>
-      <a href="privacy/">Privacy</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
+<body class="project-home">
+  <div class="landscape">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="No Zero Days home">
+        <img src="assets/icon.png" alt="" width="36" height="36">
+        <span>No Zero Days</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="support/">Support</a>
+        <a href="privacy/">Privacy</a>
+      </nav>
+    </header>
+    <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="eyebrow">MAKE A MARK EVERY DAY</p>
-        <h1>Build momentum.<br>Keep it visible.</h1>
-        <p class="lede">No Zero Days turns your active projects into one calm, compact matrix—projects are rows, days are columns, and progress is one tap away.</p>
-        <div class="pill-row" aria-label="Product highlights">
-          <span>Private iCloud sync</span>
-          <span>Readable Markdown</span>
-          <span>No account</span>
-          <span>No ads</span>
-        </div>
+        <h1 id="title">See the work<br>add up.</h1>
+        <p class="lede">Track your projects day by day in one grid for iPhone, iPad, and Mac.</p>
+        <a class="trail-link" href="#project-grid">See the project grid</a>
       </div>
-      <img class="hero-icon" src="assets/icon.png" alt="No Zero Days app icon" width="360" height="360">
     </section>
+  </div>
 
-    <section class="feature-grid" aria-label="Features">
-      <article>
-        <h2>See the whole picture</h2>
-        <p>Scan every active project across the days around today without opening separate pages or dashboards.</p>
-      </article>
-      <article>
-        <h2>Update in one tap</h2>
-        <p>Record progress, completion, or a day that needed no work. Add a short note only when context matters.</p>
-      </article>
-      <article>
-        <h2>Own your data</h2>
-        <p>Your projects remain readable Markdown, stored locally and optionally synchronized through your private iCloud account.</p>
-      </article>
+  <main id="project-grid">
+    <section class="grid-preview" aria-labelledby="grid-title">
+      <div>
+        <h2 id="grid-title">Your projects, side by side.</h2>
+        <p>Each row is a project. Tap a day to record progress or add a note.</p>
+      </div>
+      <figure>
+        <div class="week">
+          <table>
+            <caption>Example project grid</caption>
+            <thead><tr><th scope="col">Project</th><th scope="col" abbr="Monday">M</th><th scope="col" abbr="Tuesday">T</th><th scope="col" abbr="Wednesday">W</th><th scope="col" abbr="Thursday">T</th><th scope="col" abbr="Friday">F</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Write</th><td><span class="marked" aria-label="Progress" role="img">●</span></td><td><span class="marked" aria-label="Progress" role="img">●</span></td><td><span class="empty" aria-label="No entry" role="img">·</span></td><td><span class="marked" aria-label="Progress" role="img">●</span></td><td><span class="done" aria-label="Complete" role="img">✓</span></td></tr>
+              <tr><th scope="row">Practice</th><td><span class="marked" aria-label="Progress" role="img">●</span></td><td><span class="empty" aria-label="No entry" role="img">·</span></td><td><span class="marked" aria-label="Progress" role="img">●</span></td><td><span class="marked" aria-label="Progress" role="img">●</span></td><td><span class="marked" aria-label="Progress" role="img">●</span></td></tr>
+              <tr><th scope="row">Organize</th><td><span class="empty" aria-label="No entry" role="img">·</span></td><td><span class="marked" aria-label="Progress" role="img">●</span></td><td><span class="done" aria-label="Complete" role="img">✓</span></td><td><span class="empty" aria-label="No entry" role="img">·</span></td><td><span class="empty" aria-label="No entry" role="img">·</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
     </section>
-
-    <section class="quiet-card">
-      <p class="eyebrow">QUIET BY DESIGN</p>
-      <h2>A project signal, not another project-management system.</h2>
-      <p>No social feed, advertising, analytics, subscriptions, reminders, or complicated workflow. Just a native tool for showing up consistently.</p>
+    <section class="features" aria-label="Features">
+      <article><h2>See the whole week</h2><p>Review every active project around today without opening separate pages.</p></article>
+      <article><h2>Record a day in one tap</h2><p>Mark progress, completion, or a day that needed no work. Add a note when it helps.</p></article>
+      <article><h2>Keep your data</h2><p>Projects stay in readable Markdown on your device. You can sync them through your private iCloud account.</p></article>
     </section>
   </main>
 
