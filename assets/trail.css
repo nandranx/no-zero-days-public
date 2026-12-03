@@ -118,8 +118,8 @@
 .week button:enabled:hover { border-color: currentColor; }
 .week button:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
 .week [data-status="in-progress"] {
-  --status-color: #8a4a00;
-  --status-fill: color-mix(in srgb, #ff9500 18%, white);
+  --status-color: #17632c;
+  --status-fill: color-mix(in srgb, #34c759 18%, white);
 }
 .week [data-status="blank"] {
   --status-color: #a82019;
