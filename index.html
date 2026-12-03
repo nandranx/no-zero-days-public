@@ -49,7 +49,7 @@
     <section class="grid-preview" aria-labelledby="grid-title">
       <div>
         <h2 id="grid-title">Your projects, side by side.</h2>
-        <p>Select a day to change its status.</p>
+        <p>Select a day to toggle between 0 (zero day) and 1 (made progress).</p>
         <noscript><p>Enable JavaScript to try the grid.</p></noscript>
       </div>
       <figure>
@@ -60,27 +60,27 @@
             <tbody>
               <tr>
                 <th scope="row">Write</th>
-                <td><button type="button" data-status="in-progress" aria-label="Write, Monday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Write, Tuesday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="blank" aria-label="Write, Wednesday, Got zero done" disabled><span aria-hidden="true">0</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Write, Thursday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="complete" aria-label="Write, Friday, completed" disabled><span aria-hidden="true">✓</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Write, Monday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Write, Tuesday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Write, Wednesday, Zero day" disabled><span aria-hidden="true">0</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Write, Thursday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Write, Friday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
               </tr>
               <tr>
                 <th scope="row">Practice</th>
-                <td><button type="button" data-status="in-progress" aria-label="Practice, Monday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="blank" aria-label="Practice, Tuesday, Got zero done" disabled><span aria-hidden="true">0</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Practice, Wednesday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Practice, Thursday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Practice, Friday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Practice, Monday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Practice, Tuesday, Zero day" disabled><span aria-hidden="true">0</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Practice, Wednesday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Practice, Thursday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Practice, Friday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
               </tr>
               <tr>
                 <th scope="row">Organize</th>
-                <td><button type="button" data-status="blank" aria-label="Organize, Monday, Got zero done" disabled><span aria-hidden="true">0</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Organize, Tuesday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="complete" aria-label="Organize, Wednesday, completed" disabled><span aria-hidden="true">✓</span></button></td>
-                <td><button type="button" data-status="blank" aria-label="Organize, Thursday, Got zero done" disabled><span aria-hidden="true">0</span></button></td>
-                <td><button type="button" data-status="blank" aria-label="Organize, Friday, Got zero done" disabled><span aria-hidden="true">0</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Organize, Monday, Zero day" disabled><span aria-hidden="true">0</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Organize, Tuesday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Organize, Wednesday, Made progress" disabled><span aria-hidden="true">1</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Organize, Thursday, Zero day" disabled><span aria-hidden="true">0</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Organize, Friday, Zero day" disabled><span aria-hidden="true">0</span></button></td>
               </tr>
             </tbody>
           </table>
@@ -94,7 +94,7 @@
     </section>
     <section class="features" aria-label="Features">
       <article><h2>See the whole week</h2><p>Review every active project around today without opening separate pages.</p></article>
-      <article><h2>Record a day in one tap</h2><p>Mark progress, completion, or a day that needed no work. Add a note when it helps.</p></article>
+      <article><h2>Record a day in one tap</h2><p>Record progress for the day. Add a note when it helps.</p></article>
       <article><h2>Keep your data</h2><p>Projects stay in readable Markdown on your device. You can sync them through your private iCloud account.</p></article>
     </section>
   </main>

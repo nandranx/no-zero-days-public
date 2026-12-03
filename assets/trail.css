@@ -117,15 +117,14 @@
 .week button:enabled { cursor: pointer; }
 .week button:enabled:hover { border-color: currentColor; }
 .week button:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
-.week [data-status="in-progress"] { --status-color: #ff9500; }
-.week [data-status="complete"] { --status-color: #34c759; }
-.week [data-status="not-needed"] { --status-color: #8e8e93; }
+.week [data-status="in-progress"] {
+  --status-color: #8a4a00;
+  --status-fill: color-mix(in srgb, #ff9500 18%, white);
+}
 .week [data-status="blank"] {
   --status-color: #a82019;
   --status-fill: color-mix(in srgb, #ff3b30 32%, white);
 }
-.week [data-status="waiting"] { --status-color: #ff3b30; --status-fill: color-mix(in srgb, #ff3b30 14%, white); }
-.week button[data-status="not-needed"] span { font-size: .62rem; }
 .grid-tooltip {
   position: absolute;
   z-index: 1;
@@ -171,7 +170,6 @@
   background: var(--status-fill, color-mix(in srgb, var(--status-color) 18%, white));
   font-weight: 800;
 }
-.grid-tooltip[data-status="not-needed"] .grid-tooltip-mark { font-size: .62rem; }
 .sr-only {
   position: absolute;
   width: 1px;

@@ -1,10 +1,5 @@
-const statuses = [
-  { value: "blank", label: "Got zero done", mark: "0" },
-  { value: "in-progress", label: "Made progress", mark: "›" },
-  { value: "complete", label: "completed", mark: "✓" },
-  { value: "not-needed", label: "rest day", mark: "●" },
-];
-const waiting = { value: "waiting", label: "Waiting on ..", mark: "", badge: "◷" };
+const zeroDay = { value: "blank", label: "Zero day", mark: "0" };
+const progressDay = { value: "in-progress", label: "Made progress", mark: "1" };
 
 const demoGrid = document.querySelector("#demo-grid");
 const announcement = document.querySelector("#grid-announcement");
@@ -12,7 +7,7 @@ const tooltip = document.querySelector("#grid-tooltip");
 
 function showStatusTooltip(button, status) {
   tooltip.dataset.status = status.value;
-  tooltip.querySelector(".grid-tooltip-mark").textContent = status.badge ?? status.mark;
+  tooltip.querySelector(".grid-tooltip-mark").textContent = status.mark;
   tooltip.querySelector("strong").textContent = status.label;
   tooltip.hidden = false;
 
@@ -44,34 +39,25 @@ if (tooltip) {
   });
 }
 
-for (const row of demoGrid.tBodies[0].rows) {
-  const project = row.cells[0].textContent;
-  const cells = Array.from(row.querySelectorAll("button[data-status]"), button => {
-    const day = demoGrid.tHead.rows[0].cells[button.parentElement.cellIndex].abbr;
-    const entry = statuses.find(status => status.value === button.dataset.status);
-    return { button, day, entry };
+for (const button of demoGrid.querySelectorAll("button[data-status]")) {
+  const cell = button.parentElement;
+  const project = cell.parentElement.cells[0].textContent;
+  const day = demoGrid.tHead.rows[0].cells[cell.cellIndex].abbr;
+
+  function setStatus(status) {
+    button.dataset.status = status.value;
+    button.firstElementChild.textContent = status.mark;
+    button.setAttribute("aria-label", `${project}, ${day}, ${status.label}`);
+  }
+
+  // During deployment the previous markup can still contain completed days.
+  const hadProgress = ["in-progress", "complete"].includes(button.dataset.status);
+  setStatus(hadProgress ? progressDay : zeroDay);
+  button.addEventListener("click", () => {
+    const status = button.dataset.status === progressDay.value ? zeroDay : progressDay;
+    setStatus(status);
+    announcement.textContent = button.getAttribute("aria-label");
+    if (tooltip) showStatusTooltip(button, status);
   });
-
-  function renderRow() {
-    let earlierProgress = false;
-    for (const cell of cells) {
-      const { button, day, entry } = cell;
-      cell.shown = entry.value === "blank" && earlierProgress ? waiting : entry;
-      button.dataset.status = cell.shown.value;
-      button.firstElementChild.textContent = cell.shown.mark;
-      button.setAttribute("aria-label", `${project}, ${day}, ${cell.shown.label}`);
-      earlierProgress ||= entry.value === "in-progress";
-    }
-  }
-
-  renderRow();
-  for (const cell of cells) {
-    cell.button.addEventListener("click", () => {
-      cell.entry = statuses[(statuses.indexOf(cell.entry) + 1) % statuses.length];
-      renderRow();
-      announcement.textContent = cell.button.getAttribute("aria-label");
-      if (tooltip) showStatusTooltip(cell.button, cell.shown);
-    });
-    cell.button.disabled = false;
-  }
+  button.disabled = false;
 }
