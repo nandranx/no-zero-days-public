@@ -49,7 +49,7 @@
     <section class="grid-preview" aria-labelledby="grid-title">
       <div>
         <h2 id="grid-title">Your projects, side by side.</h2>
-        <p>Click or tap a day to change its status. Each cell cycles from blank to work in progress, complete, no work needed, and back to blank.</p>
+        <p>Select a day to change its status.</p>
         <noscript><p>Enable JavaScript to try the grid.</p></noscript>
       </div>
       <figure>
@@ -60,30 +60,34 @@
             <tbody>
               <tr>
                 <th scope="row">Write</th>
-                <td><button type="button" data-status="in-progress" aria-label="Write, Monday, Work in progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Write, Tuesday, Work in progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="blank" aria-label="Write, Wednesday, Blank" disabled><span aria-hidden="true">·</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Write, Thursday, Work in progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="complete" aria-label="Write, Friday, Complete" disabled><span aria-hidden="true">✓</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Write, Monday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Write, Tuesday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Write, Wednesday, Got zero done" disabled><span aria-hidden="true"></span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Write, Thursday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="complete" aria-label="Write, Friday, completed" disabled><span aria-hidden="true">✓</span></button></td>
               </tr>
               <tr>
                 <th scope="row">Practice</th>
-                <td><button type="button" data-status="in-progress" aria-label="Practice, Monday, Work in progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="blank" aria-label="Practice, Tuesday, Blank" disabled><span aria-hidden="true">·</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Practice, Wednesday, Work in progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Practice, Thursday, Work in progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Practice, Friday, Work in progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Practice, Monday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Practice, Tuesday, Got zero done" disabled><span aria-hidden="true"></span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Practice, Wednesday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Practice, Thursday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Practice, Friday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
               </tr>
               <tr>
                 <th scope="row">Organize</th>
-                <td><button type="button" data-status="blank" aria-label="Organize, Monday, Blank" disabled><span aria-hidden="true">·</span></button></td>
-                <td><button type="button" data-status="in-progress" aria-label="Organize, Tuesday, Work in progress" disabled><span aria-hidden="true">›</span></button></td>
-                <td><button type="button" data-status="complete" aria-label="Organize, Wednesday, Complete" disabled><span aria-hidden="true">✓</span></button></td>
-                <td><button type="button" data-status="blank" aria-label="Organize, Thursday, Blank" disabled><span aria-hidden="true">·</span></button></td>
-                <td><button type="button" data-status="blank" aria-label="Organize, Friday, Blank" disabled><span aria-hidden="true">·</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Organize, Monday, Got zero done" disabled><span aria-hidden="true"></span></button></td>
+                <td><button type="button" data-status="in-progress" aria-label="Organize, Tuesday, Made progress" disabled><span aria-hidden="true">›</span></button></td>
+                <td><button type="button" data-status="complete" aria-label="Organize, Wednesday, completed" disabled><span aria-hidden="true">✓</span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Organize, Thursday, Got zero done" disabled><span aria-hidden="true"></span></button></td>
+                <td><button type="button" data-status="blank" aria-label="Organize, Friday, Got zero done" disabled><span aria-hidden="true"></span></button></td>
               </tr>
             </tbody>
           </table>
+          <div class="grid-tooltip" id="grid-tooltip" aria-hidden="true" hidden>
+            <span class="grid-tooltip-mark"></span>
+            <strong></strong>
+          </div>
           <p class="sr-only" id="grid-announcement" role="status"></p>
         </div>
       </figure>
