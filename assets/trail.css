@@ -45,6 +45,13 @@
   max-width: 34ch;
   text-wrap: balance;
 }
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
 .trail-link {
   display: inline-block;
   background: #ffe4cf;
@@ -73,12 +80,35 @@
 .week { padding: clamp(.75rem, 3vw, 1.8rem); border: 1px solid #c9c2d5; border-radius: 1.1rem; background: #eae6f0; }
 .week table { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .week caption { text-align: left; font-size: 1rem; font-weight: 700; margin-bottom: .8rem; }
-.week th, .week td { padding: .45em .2em; text-align: center; }
+.week th, .week td { padding: .3rem .15rem; text-align: center; }
 .week th:first-child { text-align: left; }
-.week td span { display: inline-grid; place-items: center; width: clamp(1.6rem, 4vw, 2.5rem); aspect-ratio: 1; border-radius: .45rem; }
-.marked { color: #f8ecff; background: #645180; }
-.done { color: #8f4c39; background: #f7d0ba; font-weight: 800; }
-.empty { background: #f7f3fa; color: #655b74; }
+.week button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  width: 100%;
+  max-width: 2.75rem;
+  min-height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  font: 700 1rem/1 system-ui, sans-serif;
+}
+.week button:enabled { cursor: pointer; }
+.week button:enabled:hover { border-color: currentColor; }
+.week button:focus-visible { outline: 2px solid #49386b; outline-offset: 2px; }
+.week button[data-status="in-progress"] { color: #f8ecff; background: #645180; }
+.week button[data-status="complete"] { color: #8f4c39; background: #f7d0ba; }
+.week button[data-status="not-needed"] { color: #3f495b; background: #cfd7e1; }
+.week button[data-status="blank"] { color: #655b74; background: #f7f3fa; }
+.week button[data-status="not-needed"] span { font-size: .73rem; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 4vw, 3rem); padding-bottom: 3.5rem; }
 .features article { padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .features h2 { font-size: 1.4rem; line-height: 1.2; margin: 0; }
