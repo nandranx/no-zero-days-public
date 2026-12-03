@@ -120,7 +120,10 @@
 .week [data-status="in-progress"] { --status-color: #ff9500; }
 .week [data-status="complete"] { --status-color: #34c759; }
 .week [data-status="not-needed"] { --status-color: #8e8e93; }
-.week [data-status="blank"] { --status-color: #8e8e93; --status-fill: #f2f2f7; }
+.week [data-status="blank"] {
+  --status-color: #a82019;
+  --status-fill: color-mix(in srgb, #ff3b30 32%, white);
+}
 .week [data-status="waiting"] { --status-color: #ff3b30; --status-fill: color-mix(in srgb, #ff3b30 14%, white); }
 .week button[data-status="not-needed"] span { font-size: .62rem; }
 .grid-tooltip {

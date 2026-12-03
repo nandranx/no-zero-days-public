@@ -1,5 +1,5 @@
 const statuses = [
-  { value: "blank", label: "Got zero done", mark: "", badge: "○" },
+  { value: "blank", label: "Got zero done", mark: "0" },
   { value: "in-progress", label: "Made progress", mark: "›" },
   { value: "complete", label: "completed", mark: "✓" },
   { value: "not-needed", label: "rest day", mark: "●" },
